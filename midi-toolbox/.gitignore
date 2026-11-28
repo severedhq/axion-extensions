@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Severed Inc.
+# SPDX-License-Identifier: MIT
+
+build/
+dist/

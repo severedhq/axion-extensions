@@ -1,0 +1,8 @@
+version = 1
+
+# Files that cannot carry a comment header: JSON (manifests, presets, test data),
+# Markdown and images.
+[[annotations]]
+path = ["**/*.json", "**/*.md", "**/*.png"]
+SPDX-FileCopyrightText = "2026 Severed Inc."
+SPDX-License-Identifier = "MIT"

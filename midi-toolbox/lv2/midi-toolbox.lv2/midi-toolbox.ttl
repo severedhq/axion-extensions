@@ -1,0 +1,663 @@
+# SPDX-FileCopyrightText: 2026 Severed Inc.
+# SPDX-License-Identifier: MIT
+
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix midi: <http://lv2plug.in/ns/ext/midi#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix urid: <http://lv2plug.in/ns/ext/urid#> .
+
+# MIDI Toolbox (src/midi_toolbox_lv2.cpp). The port indices, symbols, ranges and
+# defaults must match include/midi_toolbox_lv2.hpp and device/manifest.json;
+# tests/test_package.py checks that all three agree.
+<https://severedcircuits.com/axion/lv2/midi-toolbox>
+    a lv2:Plugin , lv2:MIDIPlugin ;
+    doap:name "MIDI Toolbox" ;
+    doap:maintainer [ foaf:name "Severed" ; foaf:homepage <https://severedcircuits.com/> ] ;
+    lv2:minorVersion 0 ;
+    lv2:microVersion 1 ;
+    lv2:requiredFeature urid:map ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 0 ;
+        lv2:symbol "semitones" ;
+        lv2:name "Semitones" ;
+        lv2:default 0 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 1 ;
+        lv2:symbol "octave" ;
+        lv2:name "Octave" ;
+        lv2:default 0 ;
+        lv2:minimum -3 ;
+        lv2:maximum 3 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 2 ;
+        lv2:symbol "random_on" ;
+        lv2:name "Random" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 3 ;
+        lv2:symbol "random_1_on" ;
+        lv2:name "Random 1" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 4 ;
+        lv2:symbol "random_1_shift" ;
+        lv2:name "Random 1 Shift" ;
+        lv2:default 12 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 5 ;
+        lv2:symbol "random_1_chance" ;
+        lv2:name "Random 1 Chance" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 6 ;
+        lv2:symbol "random_2_on" ;
+        lv2:name "Random 2" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 7 ;
+        lv2:symbol "random_2_shift" ;
+        lv2:name "Random 2 Shift" ;
+        lv2:default -12 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 8 ;
+        lv2:symbol "random_2_chance" ;
+        lv2:name "Random 2 Chance" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 9 ;
+        lv2:symbol "random_3_on" ;
+        lv2:name "Random 3" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 10 ;
+        lv2:symbol "random_3_shift" ;
+        lv2:name "Random 3 Shift" ;
+        lv2:default 7 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 11 ;
+        lv2:symbol "random_3_chance" ;
+        lv2:name "Random 3 Chance" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 12 ;
+        lv2:symbol "random_4_on" ;
+        lv2:name "Random 4" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 13 ;
+        lv2:symbol "random_4_shift" ;
+        lv2:name "Random 4 Shift" ;
+        lv2:default -7 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 14 ;
+        lv2:symbol "random_4_chance" ;
+        lv2:name "Random 4 Chance" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 15 ;
+        lv2:symbol "random_5_on" ;
+        lv2:name "Random 5" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 16 ;
+        lv2:symbol "random_5_shift" ;
+        lv2:name "Random 5 Shift" ;
+        lv2:default 5 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 17 ;
+        lv2:symbol "random_5_chance" ;
+        lv2:name "Random 5 Chance" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 18 ;
+        lv2:symbol "random_6_on" ;
+        lv2:name "Random 6" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 19 ;
+        lv2:symbol "random_6_shift" ;
+        lv2:name "Random 6 Shift" ;
+        lv2:default -5 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 20 ;
+        lv2:symbol "random_6_chance" ;
+        lv2:name "Random 6 Chance" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 21 ;
+        lv2:symbol "random_7_on" ;
+        lv2:name "Random 7" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 22 ;
+        lv2:symbol "random_7_shift" ;
+        lv2:name "Random 7 Shift" ;
+        lv2:default 3 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 23 ;
+        lv2:symbol "random_7_chance" ;
+        lv2:name "Random 7 Chance" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 24 ;
+        lv2:symbol "random_8_on" ;
+        lv2:name "Random 8" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 25 ;
+        lv2:symbol "random_8_shift" ;
+        lv2:name "Random 8 Shift" ;
+        lv2:default -3 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 26 ;
+        lv2:symbol "random_8_chance" ;
+        lv2:name "Random 8 Chance" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 27 ;
+        lv2:symbol "scale_on" ;
+        lv2:name "Scale" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 28 ;
+        lv2:symbol "scale_c" ;
+        lv2:name "C plays" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 29 ;
+        lv2:symbol "scale_cs" ;
+        lv2:name "C# plays" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 30 ;
+        lv2:symbol "scale_d" ;
+        lv2:name "D plays" ;
+        lv2:default 2 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 31 ;
+        lv2:symbol "scale_ds" ;
+        lv2:name "D# plays" ;
+        lv2:default 3 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 32 ;
+        lv2:symbol "scale_e" ;
+        lv2:name "E plays" ;
+        lv2:default 4 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 33 ;
+        lv2:symbol "scale_f" ;
+        lv2:name "F plays" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 34 ;
+        lv2:symbol "scale_fs" ;
+        lv2:name "F# plays" ;
+        lv2:default 6 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 35 ;
+        lv2:symbol "scale_g" ;
+        lv2:name "G plays" ;
+        lv2:default 7 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 36 ;
+        lv2:symbol "scale_gs" ;
+        lv2:name "G# plays" ;
+        lv2:default 8 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 37 ;
+        lv2:symbol "scale_a" ;
+        lv2:name "A plays" ;
+        lv2:default 9 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 38 ;
+        lv2:symbol "scale_as" ;
+        lv2:name "A# plays" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 39 ;
+        lv2:symbol "scale_b" ;
+        lv2:name "B plays" ;
+        lv2:default 11 ;
+        lv2:minimum 0 ;
+        lv2:maximum 11 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "C" ; rdf:value 0 ] ,
+            [ rdfs:label "C#" ; rdf:value 1 ] ,
+            [ rdfs:label "D" ; rdf:value 2 ] ,
+            [ rdfs:label "D#" ; rdf:value 3 ] ,
+            [ rdfs:label "E" ; rdf:value 4 ] ,
+            [ rdfs:label "F" ; rdf:value 5 ] ,
+            [ rdfs:label "F#" ; rdf:value 6 ] ,
+            [ rdfs:label "G" ; rdf:value 7 ] ,
+            [ rdfs:label "G#" ; rdf:value 8 ] ,
+            [ rdfs:label "A" ; rdf:value 9 ] ,
+            [ rdfs:label "A#" ; rdf:value 10 ] ,
+            [ rdfs:label "B" ; rdf:value 11 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 40 ;
+        lv2:symbol "velocity_on" ;
+        lv2:name "Velocity" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 41 ;
+        lv2:symbol "velocity_drive" ;
+        lv2:name "Drive" ;
+        lv2:default 0 ;
+        lv2:minimum -100 ;
+        lv2:maximum 100 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 42 ;
+        lv2:symbol "velocity_compress" ;
+        lv2:name "Compress" ;
+        lv2:default 0 ;
+        lv2:minimum -100 ;
+        lv2:maximum 100 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 43 ;
+        lv2:symbol "velocity_out_low" ;
+        lv2:name "Out Low" ;
+        lv2:default 1 ;
+        lv2:minimum 1 ;
+        lv2:maximum 127 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 44 ;
+        lv2:symbol "velocity_out_high" ;
+        lv2:name "Out High" ;
+        lv2:default 127 ;
+        lv2:minimum 1 ;
+        lv2:maximum 127 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 45 ;
+        lv2:symbol "meter_note_count" ;
+        lv2:name "Notes received" ;
+        lv2:minimum 0 ;
+        lv2:maximum 999999 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 46 ;
+        lv2:symbol "meter_note_in" ;
+        lv2:name "Last note in" ;
+        lv2:minimum -1 ;
+        lv2:maximum 127 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 47 ;
+        lv2:symbol "meter_note_out" ;
+        lv2:name "Last note out" ;
+        lv2:minimum -1 ;
+        lv2:maximum 127 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 48 ;
+        lv2:symbol "meter_velocity_in" ;
+        lv2:name "Last velocity in" ;
+        lv2:minimum 0 ;
+        lv2:maximum 127 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 49 ;
+        lv2:symbol "meter_velocity_out" ;
+        lv2:name "Last velocity out" ;
+        lv2:minimum 0 ;
+        lv2:maximum 127 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 50 ;
+        lv2:symbol "meter_random_slot" ;
+        lv2:name "Random slot" ;
+        lv2:minimum 0 ;
+        lv2:maximum 8 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 51 ;
+        lv2:symbol "meter_held" ;
+        lv2:name "Notes held" ;
+        lv2:minimum 0 ;
+        lv2:maximum 2048 ;
+        lv2:portProperty lv2:integer
+    ] , [
+        a lv2:InputPort , lv2:AudioPort ;
+        lv2:index 52 ;
+        lv2:symbol "in_l" ;
+        lv2:name "In L"
+    ] , [
+        a lv2:InputPort , lv2:AudioPort ;
+        lv2:index 53 ;
+        lv2:symbol "in_r" ;
+        lv2:name "In R"
+    ] , [
+        a lv2:OutputPort , lv2:AudioPort ;
+        lv2:index 54 ;
+        lv2:symbol "out_l" ;
+        lv2:name "Out L"
+    ] , [
+        a lv2:OutputPort , lv2:AudioPort ;
+        lv2:index 55 ;
+        lv2:symbol "out_r" ;
+        lv2:name "Out R"
+    ] , [
+        a lv2:InputPort , atom:AtomPort ;
+        lv2:index 56 ;
+        lv2:symbol "midi_in" ;
+        lv2:name "MIDI In" ;
+        atom:bufferType atom:Sequence ;
+        atom:supports midi:MidiEvent
+    ] , [
+        a lv2:OutputPort , atom:AtomPort ;
+        lv2:index 57 ;
+        lv2:symbol "midi_out" ;
+        lv2:name "MIDI Out" ;
+        atom:bufferType atom:Sequence ;
+        atom:supports midi:MidiEvent
+    ] .

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "com.severedinc.grid-editor",
+  "name": "Grid Rig Editor",
+  "version": "1.3.11",
+  "author": "Severed",
+  "description": "An expandable matrix editor for Axion rigs. Replaces Rig mode while enabled, using the same graph and editing behavior.",
+  "license": "MIT",
+  "requires": { "axion": "2026.11.28", "sdk": 1 },
+  "ui": {
+    "screens": [{ "id": "grid", "title": "Grid Rig Editor", "component": "ui/GridEditor.vue" }],
+    "commands": [{ "id": "open", "title": "Open Grid Rig Editor", "opens": "grid", "overrides": "ui.open_mode_rig" }]
+  }
+}

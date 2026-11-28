@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "id": "com.severedinc.midi-toolbox",
+  "name": "MIDI Toolbox",
+  "version": "1.0.4",
+  "author": "Severed",
+  "description": "Four MIDI tools in one device for the instruments after it in a chain: Transpose moves notes by semitones and octaves, Random now and then moves a note by an interval you choose, Scale keeps notes in a key or swaps them for others, and Velocity changes how hard notes arrive. Twelve presets to start from.",
+  "license": "MIT",
+  "homepage": "https://severedcircuits.com/",
+  "requires": { "axion": "2026.11.26" }
+}

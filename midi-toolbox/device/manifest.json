@@ -1,0 +1,534 @@
+{
+  "id": "com.severedcircuits.midi-toolbox",
+  "type": "device",
+  "displayName": "MIDI Toolbox",
+  "vendorName": "Severed",
+  "audio": {
+    "channels": "stereo"
+  },
+  "category": "MIDI",
+  "blockName": "MIDI Tools",
+  "midiInput": true,
+  "midiOutput": true,
+  "version": 2,
+  "description": "Four MIDI tools for the devices after it in its chain: Transpose moves notes by semitones and octaves, Random now and then moves a note by an interval you choose, Scale keeps notes in a key or swaps them for others, and Velocity changes how hard notes arrive. Other chains hear the original notes. A note always ends at the pitch it started on, even if you change a setting while holding it. Audio passes through untouched, with no added latency. Bypassed, notes pass through unchanged.",
+  "defaultPreset": "default",
+  "backend": {
+    "lv2": {
+      "bundle": "midi-toolbox.lv2",
+      "uri": "https://severedcircuits.com/axion/lv2/midi-toolbox",
+      "audio_config": "stereo",
+      "audio_inputs": 2,
+      "audio_outputs": 2
+    }
+  },
+  "customUI": {
+    "enabled": true,
+    "path": "ui/MidiToolbox.vue",
+    "parameterPages": [
+      ["semitones", "octave", null, null, null],
+      ["random_1_shift", "random_1_chance", null, null, null],
+      ["scale_c", null, null, null, null],
+      ["velocity_drive", "velocity_compress", "velocity_out_low", "velocity_out_high", null]
+    ]
+  },
+  "ui": {
+    "groups": [
+      {
+        "displayName": "Transpose",
+        "params": ["semitones", "octave"]
+      },
+      {
+        "displayName": "Random",
+        "params": [
+          "random_on",
+          "random_1_on",
+          "random_1_shift",
+          "random_1_chance",
+          "random_2_on",
+          "random_2_shift",
+          "random_2_chance",
+          "random_3_on",
+          "random_3_shift",
+          "random_3_chance",
+          "random_4_on",
+          "random_4_shift",
+          "random_4_chance",
+          "random_5_on",
+          "random_5_shift",
+          "random_5_chance",
+          "random_6_on",
+          "random_6_shift",
+          "random_6_chance",
+          "random_7_on",
+          "random_7_shift",
+          "random_7_chance",
+          "random_8_on",
+          "random_8_shift",
+          "random_8_chance"
+        ]
+      },
+      {
+        "displayName": "Scale",
+        "params": [
+          "scale_on",
+          "scale_c",
+          "scale_cs",
+          "scale_d",
+          "scale_ds",
+          "scale_e",
+          "scale_f",
+          "scale_fs",
+          "scale_g",
+          "scale_gs",
+          "scale_a",
+          "scale_as",
+          "scale_b"
+        ]
+      },
+      {
+        "displayName": "Velocity",
+        "params": ["velocity_on", "velocity_drive", "velocity_compress", "velocity_out_low", "velocity_out_high"]
+      }
+    ]
+  },
+  "params": {
+    "semitones": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#semitones",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "type": "integer",
+      "unit": "st",
+      "displayName": "Semitones",
+      "description": "Shift in semitones, added to Octave. Notes that would land outside the MIDI range (0-127) are not played."
+    },
+    "octave": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#octave",
+      "min": -3,
+      "max": 3,
+      "default": 0,
+      "type": "integer",
+      "precision": 0,
+      "displayName": "Octave",
+      "description": "Shift in octaves (12 semitones each), added to Semitones."
+    },
+    "random_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Random",
+      "description": "Now and then moves a note by one of the Random slots that are on, each as often as its Chance says. At most one slot moves any note."
+    },
+    "random_1_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_1_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Random 1",
+      "description": "Lets Random use slot 1."
+    },
+    "random_1_shift": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_1_shift",
+      "min": -24,
+      "max": 24,
+      "default": 12,
+      "type": "integer",
+      "unit": "st",
+      "displayName": "Random 1 Shift",
+      "description": "How far slot 1 moves a note, in semitones: 12 is an octave up, 7 a fifth up, -12 an octave down."
+    },
+    "random_1_chance": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_1_chance",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "type": "integer",
+      "unit": "%",
+      "displayName": "Random 1 Chance",
+      "description": "How often slot 1 moves a note: at 25 %, about one note in four. When the chances of the slots that are on add up to more than 100 %, each is scaled down so that every note is moved."
+    },
+    "random_2_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_2_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Random 2",
+      "description": "Lets Random use slot 2."
+    },
+    "random_2_shift": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_2_shift",
+      "min": -24,
+      "max": 24,
+      "default": -12,
+      "type": "integer",
+      "unit": "st",
+      "displayName": "Random 2 Shift",
+      "description": "How far slot 2 moves a note, in semitones: 12 is an octave up, 7 a fifth up, -12 an octave down."
+    },
+    "random_2_chance": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_2_chance",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "type": "integer",
+      "unit": "%",
+      "displayName": "Random 2 Chance",
+      "description": "How often slot 2 moves a note: at 25 %, about one note in four. When the chances of the slots that are on add up to more than 100 %, each is scaled down so that every note is moved."
+    },
+    "random_3_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_3_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Random 3",
+      "description": "Lets Random use slot 3."
+    },
+    "random_3_shift": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_3_shift",
+      "min": -24,
+      "max": 24,
+      "default": 7,
+      "type": "integer",
+      "unit": "st",
+      "displayName": "Random 3 Shift",
+      "description": "How far slot 3 moves a note, in semitones: 12 is an octave up, 7 a fifth up, -12 an octave down."
+    },
+    "random_3_chance": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_3_chance",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "type": "integer",
+      "unit": "%",
+      "displayName": "Random 3 Chance",
+      "description": "How often slot 3 moves a note: at 25 %, about one note in four. When the chances of the slots that are on add up to more than 100 %, each is scaled down so that every note is moved."
+    },
+    "random_4_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_4_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Random 4",
+      "description": "Lets Random use slot 4."
+    },
+    "random_4_shift": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_4_shift",
+      "min": -24,
+      "max": 24,
+      "default": -7,
+      "type": "integer",
+      "unit": "st",
+      "displayName": "Random 4 Shift",
+      "description": "How far slot 4 moves a note, in semitones: 12 is an octave up, 7 a fifth up, -12 an octave down."
+    },
+    "random_4_chance": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_4_chance",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "type": "integer",
+      "unit": "%",
+      "displayName": "Random 4 Chance",
+      "description": "How often slot 4 moves a note: at 25 %, about one note in four. When the chances of the slots that are on add up to more than 100 %, each is scaled down so that every note is moved."
+    },
+    "random_5_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_5_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Random 5",
+      "description": "Lets Random use slot 5."
+    },
+    "random_5_shift": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_5_shift",
+      "min": -24,
+      "max": 24,
+      "default": 5,
+      "type": "integer",
+      "unit": "st",
+      "displayName": "Random 5 Shift",
+      "description": "How far slot 5 moves a note, in semitones: 12 is an octave up, 7 a fifth up, -12 an octave down."
+    },
+    "random_5_chance": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_5_chance",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "type": "integer",
+      "unit": "%",
+      "displayName": "Random 5 Chance",
+      "description": "How often slot 5 moves a note: at 25 %, about one note in four. When the chances of the slots that are on add up to more than 100 %, each is scaled down so that every note is moved."
+    },
+    "random_6_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_6_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Random 6",
+      "description": "Lets Random use slot 6."
+    },
+    "random_6_shift": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_6_shift",
+      "min": -24,
+      "max": 24,
+      "default": -5,
+      "type": "integer",
+      "unit": "st",
+      "displayName": "Random 6 Shift",
+      "description": "How far slot 6 moves a note, in semitones: 12 is an octave up, 7 a fifth up, -12 an octave down."
+    },
+    "random_6_chance": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_6_chance",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "type": "integer",
+      "unit": "%",
+      "displayName": "Random 6 Chance",
+      "description": "How often slot 6 moves a note: at 25 %, about one note in four. When the chances of the slots that are on add up to more than 100 %, each is scaled down so that every note is moved."
+    },
+    "random_7_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_7_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Random 7",
+      "description": "Lets Random use slot 7."
+    },
+    "random_7_shift": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_7_shift",
+      "min": -24,
+      "max": 24,
+      "default": 3,
+      "type": "integer",
+      "unit": "st",
+      "displayName": "Random 7 Shift",
+      "description": "How far slot 7 moves a note, in semitones: 12 is an octave up, 7 a fifth up, -12 an octave down."
+    },
+    "random_7_chance": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_7_chance",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "type": "integer",
+      "unit": "%",
+      "displayName": "Random 7 Chance",
+      "description": "How often slot 7 moves a note: at 25 %, about one note in four. When the chances of the slots that are on add up to more than 100 %, each is scaled down so that every note is moved."
+    },
+    "random_8_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_8_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Random 8",
+      "description": "Lets Random use slot 8."
+    },
+    "random_8_shift": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_8_shift",
+      "min": -24,
+      "max": 24,
+      "default": -3,
+      "type": "integer",
+      "unit": "st",
+      "displayName": "Random 8 Shift",
+      "description": "How far slot 8 moves a note, in semitones: 12 is an octave up, 7 a fifth up, -12 an octave down."
+    },
+    "random_8_chance": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#random_8_chance",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "type": "integer",
+      "unit": "%",
+      "displayName": "Random 8 Chance",
+      "description": "How often slot 8 moves a note: at 25 %, about one note in four. When the chances of the slots that are on add up to more than 100 %, each is scaled down so that every note is moved."
+    },
+    "scale_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Scale",
+      "description": "Moves each note to the note its name is set to play below, up or down to the nearest one, to keep a part in key or to swap notes. Scale works on the notes after Transpose and Random."
+    },
+    "scale_c": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_c",
+      "min": 0,
+      "max": 11,
+      "default": 0,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "C plays",
+      "description": "The note every C plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). C leaves it as it is."
+    },
+    "scale_cs": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_cs",
+      "min": 0,
+      "max": 11,
+      "default": 1,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "C# plays",
+      "description": "The note every C# plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). C# leaves it as it is."
+    },
+    "scale_d": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_d",
+      "min": 0,
+      "max": 11,
+      "default": 2,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "D plays",
+      "description": "The note every D plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). D leaves it as it is."
+    },
+    "scale_ds": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_ds",
+      "min": 0,
+      "max": 11,
+      "default": 3,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "D# plays",
+      "description": "The note every D# plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). D# leaves it as it is."
+    },
+    "scale_e": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_e",
+      "min": 0,
+      "max": 11,
+      "default": 4,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "E plays",
+      "description": "The note every E plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). E leaves it as it is."
+    },
+    "scale_f": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_f",
+      "min": 0,
+      "max": 11,
+      "default": 5,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "F plays",
+      "description": "The note every F plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). F leaves it as it is."
+    },
+    "scale_fs": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_fs",
+      "min": 0,
+      "max": 11,
+      "default": 6,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "F# plays",
+      "description": "The note every F# plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). F# leaves it as it is."
+    },
+    "scale_g": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_g",
+      "min": 0,
+      "max": 11,
+      "default": 7,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "G plays",
+      "description": "The note every G plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). G leaves it as it is."
+    },
+    "scale_gs": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_gs",
+      "min": 0,
+      "max": 11,
+      "default": 8,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "G# plays",
+      "description": "The note every G# plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). G# leaves it as it is."
+    },
+    "scale_a": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_a",
+      "min": 0,
+      "max": 11,
+      "default": 9,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "A plays",
+      "description": "The note every A plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). A leaves it as it is."
+    },
+    "scale_as": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_as",
+      "min": 0,
+      "max": 11,
+      "default": 10,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "A# plays",
+      "description": "The note every A# plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). A# leaves it as it is."
+    },
+    "scale_b": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#scale_b",
+      "min": 0,
+      "max": 11,
+      "default": 11,
+      "type": "enum",
+      "enumValues": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+      "displayName": "B plays",
+      "description": "The note every B plays when Scale is on: the nearest one of that name, above or below (halfway, it goes down). B leaves it as it is."
+    },
+    "velocity_on": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#velocity_on",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "type": "boolean",
+      "displayName": "Velocity",
+      "description": "Reshapes how hard each note arrives at the devices after it. Only the start of a note changes."
+    },
+    "velocity_drive": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#velocity_drive",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "type": "integer",
+      "unit": "%",
+      "displayName": "Drive",
+      "description": "Above 0, soft notes arrive harder; below 0, softer. Your softest and hardest notes stay where they are."
+    },
+    "velocity_compress": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#velocity_compress",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "type": "integer",
+      "unit": "%",
+      "displayName": "Compress",
+      "description": "Above 0, soft and hard notes arrive closer to the middle, for an even part; below 0, they are pushed apart."
+    },
+    "velocity_out_low": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#velocity_out_low",
+      "min": 1,
+      "max": 127,
+      "default": 1,
+      "type": "integer",
+      "displayName": "Out Low",
+      "description": "The velocity your softest notes arrive at. Above Out High, the curve turns upside down: play softer to sound harder."
+    },
+    "velocity_out_high": {
+      "sourcePortURI": "https://severedcircuits.com/axion/lv2/midi-toolbox#velocity_out_high",
+      "min": 1,
+      "max": 127,
+      "default": 127,
+      "type": "integer",
+      "displayName": "Out High",
+      "description": "The velocity your hardest notes arrive at. Set Out Low and Out High the same for one fixed velocity."
+    }
+  }
+}
