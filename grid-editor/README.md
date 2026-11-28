@@ -3,6 +3,8 @@
 This is a grid-based rig editor for Axion, the guitar amp modeler and muilt-fx unit by Severed. It replaces the factory rig editor with with a grid, wherein each chain is a row of twelve slots between its IN and OUT, every block is the same size, and
 everything is edited by dragging. 
 
+![The Grid Rig Editor on Axion: chains of devices on a twelve-slot grid, with splits, merges and routing lines between them](screenshot.jpg)
+
 This editor is for users who might find a grid-based editor more familiar and intuitive than the factory rig editor, and is also provided as a working example of an extension that takes over a built-in screen, for developers who wish to extend Axion.
 
 Download the extension from Axion's "Cloud" tab on the library. Then switch it on/off in Settings > Extensions to change which editor is used. Plug & Play rigs keep their Stage view.
