@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "com.severedinc.tenfold",
+  "name": "Tenfold",
+  "version": "1.0.0",
+  "author": "Severed",
+  "description": "Up to 99 scenes and 100 stomps per rig, in pages of 10.",
+  "license": "MIT",
+  "requires": { "axion": "2026.11.29", "sdk": 1 },
+  "ui": {
+    "main": "ui/main.js",
+    "screens": [
+      { "id": "stomps", "title": "Stomps", "component": "ui/StompView.vue" }
+    ],
+    "commands": [
+      { "id": "stomp-mode", "title": "Open Stomp Mode", "opens": "stomps", "overrides": "ui.open_mode_stomp" },
+      {
+        "id": "page-left", "title": "Page Left", "assignable": true,
+        "description": "Shows the previous stomp page.",
+        "params": [ { "name": "wrap", "label": "Wrap Around", "type": "boolean", "default": true } ]
+      },
+      {
+        "id": "page-right", "title": "Page Right", "assignable": true,
+        "description": "Shows the next stomp page.",
+        "params": [ { "name": "wrap", "label": "Wrap Around", "type": "boolean", "default": true } ]
+      },
+      {
+        "id": "load-stomp-page", "title": "Stomp Page", "assignable": true,
+        "description": "Opens Stomp mode on a stomp page.",
+        "params": [ { "name": "page", "label": "Page", "type": "number", "min": 1, "max": 10, "step": 1, "default": 1 } ]
+      }
+    ],
+    "footswitchDefaults": [
+      { "switch": 0, "hold": { "command": "page-left", "params": { "wrap": true } } },
+      { "switch": 1, "hold": { "command": "page-right", "params": { "wrap": true } } }
+    ],
+    "slots": [
+      { "slot": "footswitch-assignment.selection-header", "component": "ui/PageBar.vue" }
+    ]
+  }
+}
