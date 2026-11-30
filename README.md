@@ -1,11 +1,13 @@
 # axion-extensions
-Extensions for the Axion guitar amp modeler and multi-effects by Severed
+Extensions for the Axion guitar amp modeler and multi-effects by Severed.
+
+Browse these extensions and more at [Severed Cloud](https://cloud.severedcircuits.com/axion/extensions).
 
 | Folder | Extension | What it shows |
 |---|---|---|
 | [midi-toolbox](midi-toolbox/) | MIDI Toolbox | A device: an LV2 plugin that changes MIDI, a custom touch panel, presets |
 | [grid-editor](grid-editor/) | Grid Rig Editor | A screen that takes over Rig mode: a touch grid over the built-in rig editing |
-| [tenfold](tenfold/) | Tenfold | Its own Scene and Stomp modes: 100 scenes and 100 stomps per rig in ten pages of ten, paged by tapping, swiping, the Switches screen and knob holds |
+| [tenfold](tenfold/) | Tenfold | Expands Axion to 100 scenes and 100 stomps per rig in ten pages of ten, paged by tapping, swiping, the Switches screen and knob holds |
 
 ## Claude skills
 
