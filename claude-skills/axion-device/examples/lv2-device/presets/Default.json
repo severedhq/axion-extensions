@@ -1,0 +1,20 @@
+{
+  "presetName": "Default",
+  "deviceId": "com.example.my-verb",
+  "version": 2,
+  "params": {
+    "decay": 2.5,
+    "predelay": 20,
+    "size": 0.5,
+    "low_cut": 120,
+    "high_cut": 8000,
+    "mode": 1,
+    "freeze": 0,
+    "device.mix": 0.3
+  },
+  "metadata": {
+    "author": "Example",
+    "description": "A medium hall that sits behind the guitar.",
+    "tags": { "category": ["Reverb"] }
+  }
+}

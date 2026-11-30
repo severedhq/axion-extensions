@@ -1,0 +1,16 @@
+{
+  "presetName": "Default",
+  "deviceId": "com.example.my-device",
+  "version": 2,
+  "params": {
+    "vst3.00000002": 0.5,
+    "vst3.00000003": 0.5,
+    "vst3.00000004": 0.5,
+    "device.mix": 1.0
+  },
+  "metadata": {
+    "author": "Example",
+    "description": "Everything at noon.",
+    "tags": { "category": ["Overdrive"] }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "com.example.my-device",
+  "displayName": "My Device",
+  "vendorName": "Example",
+  "category": "Overdrive",
+  "version": "1",
+  "defaultPreset": "Default",
+  "backend": { "device": { "id": "user.vst3.windows.00000000000000000000000000000000" } },
+  "customUI": {
+    "enabled": true,
+    "path": "ui/Device.vue",
+    "parameterPages": ["vst3.00000003", "vst3.00000004", "vst3.00000002", "device.mix"]
+  }
+}
