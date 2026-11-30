@@ -13,17 +13,27 @@
 </template>
 
 <script setup>
-// Tenfold's Scene mode: the unit's own scene tiles (UISceneTile) in Tenfold's paged grid.
-// useSceneSwitches gives the ten controls the scenes of the page shown and their LEDs the scenes'
-// colours, as in the built-in Scene mode, and holds them only while this view is on screen
-// (presses only: the knob A and B holds still page). A tap or a press on the scene in effect goes
-// back to Rig Default, as on the built-in view.
+// Tenfold's Scene mode: we'll use the factory scene tiles (UISceneTile) for UI consistency, but feel free
+// to modify these if you want a different look and feel.
 import { computed } from 'vue';
 import { useExtension, useSceneSwitches, scenesOnPage, UISceneTile, SongStrip, hasSong } from 'axionSDK';
 import PagedGrid from './PagedGrid.vue';
 
 const ctx = useExtension();
-useSceneSwitches(() => Math.min(ctx.pages.scene, ctx.pages.count.scene - 1));
+
+// Which scene page is currently showing?
+// Note: For your own extensions, you could replace with a more compact version:
+//     useSceneSwitches(() => Math.min(ctx.pages.scene, ctx.pages.count.scene - 1))
+// This method is broken out just to make the code more readable as an example.
+
+function scenePageOnScreen() {
+  const lastPage = ctx.pages.count.scene - 1;
+  return Math.min(ctx.pages.scene, lastPage);
+}
+
+// Switch assignments for this page:
+useSceneSwitches(scenePageOnScreen);
+
 const songLoaded = computed(() => hasSong(ctx.state.song));
 </script>
 

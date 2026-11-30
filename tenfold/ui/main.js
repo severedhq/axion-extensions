@@ -8,7 +8,7 @@
 
 import { MAX_PAGES, pageFromParam, steppedPage } from './lib/paging.mjs';
 
-// What this build of Axion has to offer for Tenfold to work (docs/extensions spec, ctx.sdk.has).
+// What this build of Axion must offer in order for Tenfold to work (see docs/extensions spec, ctx.sdk.has).
 export const NEEDS = [
   'modes.replace', 'commands.params', 'footswitch.defaults', 'pages', 'slots',
   'tiles', 'state.rigSwitches', 'sceneSwitches', 'pages.empty', 'swipePages',
@@ -17,19 +17,18 @@ export const NEEDS = [
 export function activate(ctx) {
   const missing = NEEDS.filter((feature) => !ctx.sdk.has(feature));
   if (missing.length) {
-    throw new Error(`Tenfold needs a newer Axion: this build does not provide ${missing.join(', ')}`);
+      throw new Error(`Womp, womp! Tenfold needs a newer Axion version.`);
   }
 
   // True when Tenfold pages the unit; false while an extension higher in Settings › Extensions
-  // has paging (Tenfold gets it if that one stops). Either way the commands below are handled:
-  // without paging, ctx.pages.set does nothing.
+  // has paging (Tenfold gets it if that one stops). Either way, the commands below are handled:
+  // without paging, ctx.pages.set will just do a whole lot of nothing.
   ctx.pages.enable();
 
-  // In Scene mode the scene pages; everywhere else the stomp page, which is what the controls run
-  // in every mode. They step among the navigable pages, up to the last used one (and the page in
-  // effect): the empty page after it, shown in the page bar, is a tap away only. An Axion without
-  // ctx.pages.navigable shows all ten pages, so the count is the same thing there.
+  // Number of navigable pages: basically all of them, minus the empty ones on the right.
   const navigable = (kind) => ctx.pages.navigable?.[kind] ?? ctx.pages.count[kind];
+
+  // Page Left / Page Right: scene pages in Scene mode, stomp pages everywhere else.
   const step = (dir) => (params) => {
     const wrap = params?.wrap !== false;
     const kind = ctx.state.viewMode === 'scene' ? 'scene' : 'stomp';
@@ -39,8 +38,7 @@ export function activate(ctx) {
   ctx.commands.handle('page-left', step(-1));
   ctx.commands.handle('page-right', step(1));
 
-  // The mode (Tenfold's, through the override), then the page asked for (1 to 10), used or not:
-  // the unit then shows it, and the pages up to it, until the player leaves it.
+  // Opens the scene or stomp mode, then jumps to the page asked for (even an empty one).
   const loadPage = (kind, command) => async (params) => {
     await ctx.commands.run(command);
     ctx.pages.set(kind, pageFromParam(params?.page ?? 1, MAX_PAGES));

@@ -22,13 +22,15 @@
     <!-- The pages side by side: the grid follows the finger and snaps to the next or previous page
          as the parameter dock does (UISwipePages). It stops at the last used page (or the page in
          effect, if later), so the empty page after it is only a tap away. It does not wrap; a tap
-         stays a tap. -->
+         stays a tap. A page change from a page button or a command (a held knob) slides the same
+         way, so it is seen from across a stage; a rig load (jump-key) goes to page 1 at once. -->
     <UISwipePages
       class="pages"
       :count="navigable"
       :page="current"
       :disabled="!owner"
       :label="kind === 'scene' ? 'Scenes' : 'Stomps'"
+      :jump-key="rigLoad"
       @update:page="goTo"
     >
       <template #default="{ page }">
@@ -55,15 +57,22 @@ const props = defineProps({
   withSong: { type: Boolean, default: false },
 });
 
+// Go go gadget extension SDK!
 const ctx = useExtension();
 
 const owner = computed(() => ctx.pages.isOwner);
 const count = computed(() => ctx.pages.count[props.kind]);
+
 // An Axion without ctx.pages.navigable shows all ten pages: swipe among them all there.
 const navigable = computed(() => ctx.pages.navigable?.[props.kind] ?? count.value);
-// The page shown, kept inside the pages there are.
+
+// One load of one rig (even reloading the same rig) shows page 1 without sliding.
+const rigLoad = computed(() => (ctx.state.rig ? `${ctx.state.rig.id ?? ''}#${ctx.state.rig.loadSeq ?? ''}` : null));
+
+// Honey what page we on?
 const current = computed(() => Math.max(0, Math.min(ctx.pages[props.kind], count.value - 1)));
-// The pages with nothing on them: no switch assignment in their ten, or no scene stored in their ten.
+
+// Empty pages (ones with no assignments) get rendered a little different
 const empty = computed(() => (props.kind === 'scene' ? emptyScenePages(ctx.state.rig) : emptyStompPages(ctx.state.rig)));
 
 function goTo(page) {
@@ -89,7 +98,7 @@ function goTo(page) {
   padding: 20px 40px 0;
 }
 
-/* Under the song strip: less space above, the strip itself has air around its line. */
+/* Under the song strip (only shown with a loaded song), there is less space so we need some breathing room */
 .paged-grid.with-song .page-bar {
   padding-top: 12px;
 }

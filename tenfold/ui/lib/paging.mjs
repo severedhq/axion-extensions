@@ -1,27 +1,24 @@
 // SPDX-FileCopyrightText: 2026 Severed Inc.
 // SPDX-License-Identifier: MIT
 
-// Page arithmetic for Tenfold's commands: no Vue, no unit, so it is tested on its own
-// (tests/paging.test.mjs). Pages are 0-based here, as ctx.pages has them; the player sees them
-// 1-based. Counts are counts, 1 to 10.
-//
-// The core owns the page numbers (ctx.pages), how many pages a bar shows (ctx.pages.count) and how
-// many a swipe or step moves among (ctx.pages.navigable), which pages are empty (emptyStompPages,
-// emptyScenePages) and the swipe (UISwipePages); these only work out what Page Left, Page Right
-// and the Scene Page / Stomp Page commands ask for.
+// Page arithmetic for Tenfold's commands: no Vue, no Axion device, can be tested on its own
+// (tests/paging.test.mjs).
+// NOTE: Pages are 0-based here, as ctx.pages has them; the player sees them 1-based. Counts are 1 to 10.
 
 /** Switches on one stomp page, scenes on one scene page: one per physical control. */
 export const PAGE_SIZE = 10;
 
-/** There are at most this many stomp pages (and scene pages). */
+// Axion does not limit the number of switches, scenes, or pages. Only putting a limit of 10 here because
+// at some point, how the heck would anyone navigate any more pages and buttons? Also "Tenfold" sounded like
+// a good name. :)
+
 export const MAX_PAGES = 10;
 
 const count1 = (count) => (Number.isFinite(count) ? Math.min(MAX_PAGES, Math.max(1, Math.trunc(count))) : 1);
 
 /**
- * The page one step from `page` (dir -1 left, +1 right) among `count` pages (the navigable ones:
- * up to the last used page), or null when nothing should happen: at an end without `wrap`, or
- * with a single page.
+ * Some quick logic to figure out which page # is "next" depending on which direction the user wants
+ * to go, and whether we should reach^H^H^H^H^H wrap around.
  */
 export function steppedPage(page, count, dir, wrap = true) {
   const n = count1(count);
