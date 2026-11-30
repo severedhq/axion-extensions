@@ -17,7 +17,7 @@ export const NEEDS = [
 export function activate(ctx) {
   const missing = NEEDS.filter((feature) => !ctx.sdk.has(feature));
   if (missing.length) {
-      throw new Error(`Womp, womp! Tenfold needs a newer Axion version.`);
+    throw new Error('Womp, womp! Tenfold needs a newer Axion version.');
   }
 
   // True when Tenfold pages the unit; false while an extension higher in Settings › Extensions

@@ -59,9 +59,10 @@ test('it needs the paging SDK, the shared tiles, the scene switches, the empty p
   assert.deepEqual([...NEEDS].sort(), [...ALL].sort());
 });
 
-test('a build without them is refused with the features it lacks', () => {
-  const { ctx } = fakeCtx({ features: ['modes.replace', 'pages', 'tiles'] });
-  assert.throws(() => activate(ctx), /commands\.params, footswitch\.defaults, slots, state\.rigSwitches, sceneSwitches, pages\.empty, swipePages/);
+test('a build without them is refused, asking for a newer Axion', () => {
+  const { ctx, pages } = fakeCtx({ features: ['modes.replace', 'pages', 'tiles'] });
+  assert.throws(() => activate(ctx), /Tenfold needs a newer Axion version/);
+  assert.equal(pages.enabled, 0, 'it took paging anyway');
 });
 
 test('it takes paging and handles the four page commands', () => {
