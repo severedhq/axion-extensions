@@ -1,5 +1,7 @@
 # axion-extensions
-Extensions for the Axion guitar amp modeler and multi-effects by Severed
+Extensions for the Axion guitar amp modeler and multi-effects by Severed.
+
+Browse these extensions and more at [Severed Cloud](https://cloud.severedcircuits.com/axion/extensions).
 
 | Folder | Extension | What it shows |
 |---|---|---|
