@@ -10,7 +10,7 @@
 // Every planned*() takes the rows as they are and returns new ones, or null
 // when the edit would change nothing.
 
-import { PER_LINE, linesOf } from './lines.mjs';
+import { PER_LINE, linesFor } from './lines.mjs';
 
 export const SPLIT = 'com.severedcircuits.split';
 export const MERGE = 'com.severedcircuits.merge';
@@ -159,12 +159,13 @@ export function plannedUnroute(rows, chainId, output) {
 
 // Chain B continues chain A: B's devices start on the line after A's last, and
 // A keeps its IN and takes B's OUT. B null (the blank row) gives A one more,
-// empty, line and keeps A's OUT.
-export function plannedJoin(rows, chainId, targetChainId) {
+// empty, line and keeps A's OUT. `perLine`: slots per line.
+export function plannedJoin(rows, chainId, targetChainId, perLine = PER_LINE) {
+  const { linesOf } = linesFor(perLine);
   const list = cloneRows(rows);
   const a = list.find(r => r.inputNodeId === chainId), b = list.find(r => (r.inputNodeId || null) === targetChainId);
   if (!a || !b) return null;
-  const offset = linesOf(a) * PER_LINE;
+  const offset = linesOf(a) * perLine;
   a.lines = linesOf(a) + linesOf(b);
   a.devices.push(...b.devices.map(d => ({ ...d, column: d.column + offset })));
   if (!b.blank) a.output = { ...b.output };
@@ -176,13 +177,14 @@ export function plannedJoin(rows, chainId, targetChainId) {
 
 // The reverse at a wrap: everything from column `at` on becomes a chain of its
 // own just under this one, reading the same jacks and playing where it played.
-// Empty lines after the wrap just go.
-export function plannedSeparate(rows, chainId, at) {
+// Empty lines after the wrap just go. `perLine`: slots per line.
+export function plannedSeparate(rows, chainId, at, perLine = PER_LINE) {
+  const { linesOf } = linesFor(perLine);
   const list = cloneRows(rows);
   const a = list.find(r => r.inputNodeId === chainId);
   if (!a) return null;
   const moving = a.devices.filter(d => Math.ceil(d.column) >= at), lines = linesOf(a);
-  a.lines = at / PER_LINE;
+  a.lines = Math.max(1, Math.round(at / perLine));
   a.devices = a.devices.filter(d => !moving.includes(d));
   if (moving.length) list.splice(list.indexOf(a) + 1, 0, { optimistic: true, inputNodeId: NEW_CHAIN, sectionId: a.sectionId ?? null, lines: lines - a.lines,
     devices: moving.map(d => ({ ...d, column: d.column - at })), input: { ...a.input, route: null }, output: { ...a.output } });

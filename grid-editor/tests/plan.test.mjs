@@ -131,3 +131,18 @@ test('separating empty lines just removes them', () => {
   const split = plannedSeparate([chain('a', [fx('x', 0)], { lines: 2 }), blank], 'a', 12);
   assert.deepEqual([ids(split), at(split, 'a').lines], [['a', 'blank'], 1]);
 });
+
+for (const perLine of [8, 10, 12]) {
+  test(`${perLine} a line: combining starts B on A's next line, separating at the wrap undoes it`, () => {
+    const rows = [chain('a', [fx('x', 0), fx('y', perLine + 1)]), chain('b', [fx('z', 1)], { output: { route: null, destination: '3 + 4' } }), blank];
+    const joined = plannedJoin(rows, 'a', 'b', perLine);
+    const a = at(joined, 'a');
+    assert.deepEqual([cols(a), a.lines], [{ x: 0, y: perLine + 1, z: 2 * perLine + 1 }, 3]);
+    assert.equal(at(plannedJoin([chain('a', [fx('x', 0)]), blank], 'a', null, perLine), 'a').lines, 2);
+
+    const split = plannedSeparate(joined, 'a', 2 * perLine, perLine);
+    assert.deepEqual(ids(split), ['a', NEW_CHAIN, 'blank']);
+    assert.deepEqual([cols(at(split, 'a')), at(split, 'a').lines], [{ x: 0, y: perLine + 1 }, 2]);
+    assert.deepEqual([cols(at(split, NEW_CHAIN)), at(split, NEW_CHAIN).lines, at(split, NEW_CHAIN).output.destination], [{ z: 1 }, 1, '3 + 4']);
+  });
+}

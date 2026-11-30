@@ -1,6 +1,6 @@
 # Grid Rig Editor
 
-This is a grid-based rig editor for Axion, the guitar amp modeler and muilt-fx unit by Severed. It replaces the factory rig editor with with a grid, wherein each chain is a row of twelve slots between its IN and OUT, every block is the same size, and
+This is a grid-based rig editor for Axion, the guitar amp modeler and muilt-fx unit by Severed. It replaces the factory rig editor with with a grid, wherein each chain is a row of slots (twelve, or 8 or 10 if you choose) between its IN and OUT, every block is the same size, and
 everything is edited by dragging. 
 
 ![The Grid Rig Editor on Axion: chains of devices on a twelve-slot grid, with splits, merges and routing lines between them](screenshot.jpg)
@@ -8,6 +8,8 @@ everything is edited by dragging.
 This editor is for users who might find a grid-based editor more familiar and intuitive than the factory rig editor, and is also provided as a working example of an extension that takes over a built-in screen, for developers who wish to extend Axion.
 
 Download the extension from Axion's "Cloud" tab on the library. Then switch it on/off in Settings > Extensions to change which editor is used. Plug & Play rigs keep their Stage view.
+
+Tap Grid Rig Editor in Settings > Extensions to choose **Slots Per Row**: 8, 10 or 12 (the default). The grid lays itself out again at once, and each chain keeps its devices in order; fewer slots a row means bigger gaps between blocks and longer chains wrapping sooner.
 
 ## Using it
 
@@ -25,13 +27,13 @@ Download the extension from Axion's "Cloud" tab on the library. Then switch it o
   Merge (one made for a Merge carries only what is merged into it). A slot where the route would
   feed a chain's sound back into itself is not offered. Drag a routed IN or OUT back onto its own circle to put it back on
   its own jacks.
-- **Longer chains:** a chain can have any number of slots. Past twelve it wraps onto the next row,
+- **Longer chains:** a chain can have any number of slots. Past the end of a row it wraps onto the next one,
   joined by a line from an OUT at the end of one row to an IN at the start of the next.
   - Drag a chain's OUT onto another chain's IN, or that IN onto the first chain's OUT, to combine
     the two. The second chain's devices continue on the first one's next row, and the combined
     chain keeps the first chain's input and the second chain's output. A chain fed by a Split
     cannot be the second one.
-  - Drag a chain's OUT onto the IN of the last, empty row to give it an empty row of twelve more
+  - Drag a chain's OUT onto the IN of the last, empty row to give it one more empty row of
     slots.
   - Drag the OUT or IN of a wrap back onto itself to separate the chain there: what follows
     becomes a chain of its own, on the same jacks.
@@ -66,18 +68,22 @@ As with any rig edit, save the rig to keep the changes.
   pointer events, a drop target found under the finger, and auto-scroll near the top and
   bottom. The grid scrolls itself on a swipe that starts on a block (blocks are
   `touch-action: none`), so the browser never takes over a touch that is about to be a drag.
+- **Settings drawn by the unit.** `extension.json` declares `slotsPerRow` under `settings`; the unit
+  draws it on the extension's page in Settings > Extensions and stores it. `ui/GridEditor.vue` reads
+  `ctx.settings.values.slotsPerRow`, which is reactive, so the grid follows a change at once (an
+  older unit without settings gets twelve).
 - **The shell's top bar.** Inside a Stack the grid puts its own title, Settings and close button
   in the top bar.
 
 ## Layout
 
 ```
-extension.json      the extension's id, name, version, licence, its screen and Rig mode command
+extension.json      the extension's id, name, version, licence, its setting, its screen and Rig mode command
 LICENSE             MIT
 ui/GridEditor.vue   the screen: the rig editor surface around the grid
 ui/GridCanvas.vue   the grid: rows, wraps, routing lines and every gesture
 ui/GridBlock.vue    one device or Stack block
-ui/lib/lines.mjs    which twelve-slot line a column is drawn on, and each line's slots
+ui/lib/lines.mjs    which line a column is drawn on (for 8, 10 or 12 slots a line), and each line's slots
 ui/lib/plan.mjs     the rows after each edit, drawn while the unit applies it
 ui/lib/routing.mjs  whether a route would feed a chain back into itself
 tests/              node --test suites for the three modules
@@ -85,7 +91,7 @@ tests/              node --test suites for the three modules
 
 There is no build step: Axion compiles the `.vue` files when the screen is first shown, and
 the components import the plain modules in `ui/lib/` by relative path. Run the tests with
-`node --test tests/` (Node 18 or newer).
+`node --test` in this folder (Node 18 or newer).
 
 ## Installing
 

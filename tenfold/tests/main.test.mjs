@@ -13,8 +13,13 @@ const ALL = [
   'tiles', 'state.rigSwitches', 'sceneSwitches', 'pages.empty', 'swipePages',
 ];
 
-// The unit gives ten pages of each while Tenfold pages it.
-function fakeCtx({ features = ALL, count = 10, page = 0, scenes = 10, scene = 0, viewMode = 'stomp', owner = true } = {}) {
+// `count` / `scenes`: the pages the bar shows; `navigable` / `navigableScenes`: the pages a step
+// moves among (left out: an Axion without ctx.pages.navigable, where they are the count). As on
+// the unit, set takes any of the ten pages, used or not.
+function fakeCtx({
+  features = ALL, count = 10, page = 0, scenes = 10, scene = 0, viewMode = 'stomp', owner = true,
+  navigable, navigableScenes,
+} = {}) {
   const handlers = {};
   const ran = [];
   const state = { viewMode };
@@ -27,10 +32,13 @@ function fakeCtx({ features = ALL, count = 10, page = 0, scenes = 10, scene = 0,
     set(kind, n) {
       assert.ok(kind === 'stomp' || kind === 'scene', kind);
       if (!owner) return null;
-      this[kind] = Math.min(this.count[kind] - 1, Math.max(0, n));
+      this[kind] = Math.min(9, Math.max(0, n));
       return this[kind];
     },
   };
+  if (navigable !== undefined || navigableScenes !== undefined) {
+    pages.navigable = { stomp: navigable ?? count, scene: navigableScenes ?? scenes };
+  }
   const ctx = {
     sdk: { has: (f) => features.includes(f) },
     pages,
@@ -63,7 +71,7 @@ test('it takes paging and handles the four page commands', () => {
   assert.deepEqual(Object.keys(handlers).sort(), ['load-scene-page', 'load-stomp-page', 'page-left', 'page-right']);
 });
 
-test('page right and left step the stomp page through all ten and wrap by default', () => {
+test('page right and left step the stomp page through the pages there are and wrap by default', () => {
   const { ctx, handlers, pages } = fakeCtx({ page: 9 });
   activate(ctx);
   handlers['page-right']({ wrap: true });
@@ -97,6 +105,48 @@ test('in Scene mode they page the scenes and leave the stomp page alone', () => 
   assert.equal(pages.stomp, 1, 'the stomp page never moved');
 });
 
+test('they step among the navigable pages, not the empty page after the last used one', () => {
+  // Pages 1-3 used: the bar shows 1-4, the steps go 1, 2, 3, 1.
+  const { ctx, handlers, pages } = fakeCtx({ count: 4, navigable: 3 });
+  activate(ctx);
+  const seen = [];
+  for (let i = 0; i < 4; i++) { handlers['page-right']({ wrap: true }); seen.push(pages.stomp); }
+  assert.deepEqual(seen, [1, 2, 0, 1]);
+  pages.stomp = 0;
+  handlers['page-left']({ wrap: true });
+  assert.equal(pages.stomp, 2, 'left of page 1: the last used page, not the empty one after it');
+  handlers['page-right']({ wrap: false });
+  assert.equal(pages.stomp, 2, 'without wrap: stays on the last used page');
+});
+
+test('in Scene mode they step among the navigable scene pages', () => {
+  const { ctx, handlers, pages } = fakeCtx({ viewMode: 'scene', scenes: 3, navigableScenes: 2, count: 10, navigable: 10 });
+  activate(ctx);
+  handlers['page-left']({ wrap: true });
+  assert.equal(pages.scene, 1);
+  handlers['page-right']({ wrap: true });
+  assert.equal(pages.scene, 0);
+});
+
+test('from a page past the last used one (tapped, or sent there), they step from it', () => {
+  // Only pages 1-3 used, the player on page 7: the unit counts up to it.
+  const { ctx, handlers, pages } = fakeCtx({ page: 6, count: 7, navigable: 7 });
+  activate(ctx);
+  handlers['page-left']({ wrap: true });
+  assert.equal(pages.stomp, 5);
+  pages.stomp = 6;
+  handlers['page-right']({ wrap: true });
+  assert.equal(pages.stomp, 0);
+});
+
+test('an Axion without ctx.pages.navigable: the steps use the count', () => {
+  const { ctx, handlers, pages } = fakeCtx({ count: 4 });
+  activate(ctx);
+  assert.equal(pages.navigable, undefined);
+  handlers['page-left']({ wrap: true });
+  assert.equal(pages.stomp, 3);
+});
+
 test('one scene page (the unit not paged by Tenfold): nothing to page to', () => {
   const { ctx, handlers, pages } = fakeCtx({ scenes: 1, viewMode: 'scene' });
   activate(ctx);
@@ -114,12 +164,14 @@ test('in every other mode they page the stomps, not the scenes', () => {
   }
 });
 
-test('Stomp Page opens Stomp mode, then the page asked for, clamped to the ten', async () => {
-  const { ctx, handlers, ran, pages } = fakeCtx({ viewMode: 'rig' });
+test('Stomp Page opens Stomp mode, then the page asked for, clamped to the ten, whatever the pages shown', async () => {
+  const { ctx, handlers, ran, pages } = fakeCtx({ viewMode: 'rig', count: 4, navigable: 3 });
   activate(ctx);
   await handlers['load-stomp-page']({ page: 3 });
   assert.deepEqual(ran, [['ui.open_mode_stomp', undefined]]);
   assert.equal(pages.stomp, 2);
+  await handlers['load-stomp-page']({ page: 7 });
+  assert.equal(pages.stomp, 6, 'a page past the ones shown: opened all the same');
   await handlers['load-stomp-page']({ page: 10 });
   assert.equal(pages.stomp, 9);
   await handlers['load-stomp-page']({ page: 14 });
@@ -128,8 +180,8 @@ test('Stomp Page opens Stomp mode, then the page asked for, clamped to the ten',
   assert.equal(pages.stomp, 0, 'no page: page 1');
 });
 
-test('Scene Page opens Scene mode, then the scene page asked for, clamped to the ten', async () => {
-  const { ctx, handlers, ran, pages, state } = fakeCtx({ viewMode: 'stomp' });
+test('Scene Page opens Scene mode, then the scene page asked for, clamped to the ten, whatever the pages shown', async () => {
+  const { ctx, handlers, ran, pages, state } = fakeCtx({ viewMode: 'stomp', scenes: 1, navigableScenes: 1 });
   activate(ctx);
   await handlers['load-scene-page']({ page: 5 });
   assert.deepEqual(ran, [['ui.open_mode_scene', undefined]]);

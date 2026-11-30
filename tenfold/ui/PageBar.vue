@@ -4,11 +4,12 @@
   <!-- On the Switches screen, above "Select a footswitch to configure" (the
        footswitch-assignment.selection-header slot; the screen leaves 40 px between them). The
        screen shows the stomp page in effect, so a tap here changes which page is edited, and what
-       the controls run. All ten pages, the ones with no assignment ghosted. Drawn only while
+       the controls run. The pages the unit shows (up to the last one with an assignment, one
+       empty page after it, and the page in effect), the empty ones ghosted. Drawn only while
        Tenfold pages the unit. -->
   <div v-if="owner" class="tenfold-page-bar">
     <span class="bar-label">Stomp Page</span>
-    <UIPageNumbers :count="count" :current="current" :empty="empty" label="Stomp pages" @select="goTo" />
+    <UIPageNumbers :count="count" :current="current" :empty="empty" add-last label="Stomp pages" @select="goTo" />
   </div>
 </template>
 

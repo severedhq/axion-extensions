@@ -2,11 +2,15 @@
   "format": 1,
   "id": "com.severedinc.grid-editor",
   "name": "Grid Rig Editor",
-  "version": "1.3.11",
+  "version": "1.4.0",
   "author": "Severed",
   "description": "An expandable matrix editor for Axion rigs. Replaces Rig mode while enabled, using the same graph and editing behavior.",
   "license": "MIT",
-  "requires": { "axion": "2026.11.28", "sdk": 1 },
+  "requires": { "axion": "2026.11.29", "sdk": 1 },
+  "settings": [
+    { "name": "slotsPerRow", "label": "Slots Per Row", "type": "choice", "options": [8, 10, 12], "default": 12,
+      "description": "How many devices fit on a line before a chain wraps onto the next." }
+  ],
   "ui": {
     "screens": [{ "id": "grid", "title": "Grid Rig Editor", "component": "ui/GridEditor.vue" }],
     "commands": [{ "id": "open", "title": "Open Grid Rig Editor", "opens": "grid", "overrides": "ui.open_mode_rig" }]

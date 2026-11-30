@@ -2,11 +2,11 @@
   "format": 1,
   "id": "com.severedinc.tenfold",
   "name": "Tenfold",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "Severed",
   "description": "100 scenes and 100 stomps per rig, in ten pages of 10, with their own Scene and Stomp modes.",
   "license": "MIT",
-  "requires": { "axion": "2026.11.29", "sdk": 1 },
+  "requires": { "axion": "2026.11.30", "sdk": 1 },
   "ui": {
     "main": "ui/main.js",
     "screens": [

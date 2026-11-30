@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PER_LINE, lineOf, linesOf, layoutLines, cellsOf, anchorsOn, deviceAt } from '../ui/lib/lines.mjs';
+import { PER_LINE, slotsPerLine, linesFor, lineOf, linesOf, layoutLines, cellsOf, anchorsOn, deviceAt } from '../ui/lib/lines.mjs';
 
 const fx = (id, column) => ({ instanceId: id, column });
 const anchor = (id, column) => ({ instanceId: id, column, anchor: true });
@@ -42,4 +42,39 @@ test("a line's slots and Split/Merge dots are its own", () => {
   assert.deepEqual(anchorsOn(first).map(d => d.instanceId), ['m']);
   assert.deepEqual(anchorsOn(second).map(d => d.instanceId), ['s']);
   assert.equal(deviceAt(row, 2.5), undefined, 'a Split or Merge is never the device in a slot');
+});
+
+test('Slots Per Row: 8, 10 or 12 slots a line; anything else (or no setting) is twelve', () => {
+  assert.deepEqual([8, 10, 12, '10'].map(slotsPerLine), [8, 10, 12, 10]);
+  assert.deepEqual([undefined, null, 0, -8, 9.5, 'wide'].map(slotsPerLine), [12, 12, 12, 12, 12, 12]);
+  assert.equal(linesFor().perLine, 12);
+  assert.equal(linesFor(undefined).cellsOf(layoutLines([chain('a', [])])[0]).length, 12);
+});
+
+for (const perLine of [8, 10, 12]) {
+  test(`${perLine} a line: columns, Splits, lines and slots wrap at ${perLine}`, () => {
+    const g = linesFor(perLine);
+    assert.equal(g.perLine, perLine);
+    assert.deepEqual([0, perLine - 1, perLine, 2 * perLine - 1, 2 * perLine].map(c => g.lineOf(c)), [0, 0, 1, 1, 2]);
+    assert.deepEqual([perLine - 1.5, perLine - 0.5].map(c => g.lineOf(c)), [0, 1], 'a Split before the first slot of a line is drawn on that line');
+    assert.equal(g.linesOf(chain('a', [fx('x', perLine - 1)])), 1);
+    assert.equal(g.linesOf(chain('a', [fx('x', perLine)])), 2);
+
+    const row = chain('a', [fx('a', 0), anchor('s', perLine - 0.5), fx('b', perLine + 1)]);
+    const lines = g.layoutLines([row, { blank: true, devices: [], inputNodeId: null }]);
+    assert.deepEqual(lines.map(l => [l.key, l.part, l.parts, l.offset]), [['a:0', 0, 2, 0], ['a:1', 1, 2, perLine], ['blank:0', 0, 1, 0]]);
+    const cells = g.cellsOf(lines[1]);
+    assert.equal(cells.length, perLine);
+    assert.deepEqual([cells[0].column, cells[1].device?.instanceId, cells.at(-1).column], [perLine, 'b', 2 * perLine - 1]);
+    assert.deepEqual([g.anchorsOn(lines[0]), g.anchorsOn(lines[1])].map(a => a.map(d => d.instanceId)), [[], ['s']]);
+  });
+}
+
+test('the same chain lays out again for a new Slots Per Row', () => {
+  const row = chain('a', [fx('a', 0), fx('b', 9), fx('c', 11)]);
+  const where = perLine => row.devices.map(d => [linesFor(perLine).lineOf(d.column), d.column % perLine]);
+  assert.deepEqual(where(12), [[0, 0], [0, 9], [0, 11]]);
+  assert.deepEqual(where(10), [[0, 0], [0, 9], [1, 1]]);
+  assert.deepEqual(where(8), [[0, 0], [1, 1], [1, 3]]);
+  assert.deepEqual([12, 10, 8].map(n => linesFor(n).linesOf(row)), [1, 2, 2]);
 });

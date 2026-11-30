@@ -40,7 +40,7 @@
           <circle v-for="dot in anchorDots" :key="dot.id" :cx="dot.x" :cy="dot.y" r="10" class="anchor" />
         </svg>
 
-        <!-- One line per row of twelve slots: a long chain wraps onto as many lines as it needs. -->
+        <!-- One line per row of slots (Slots Per Row, twelve by default): a long chain wraps onto as many lines as it needs. -->
         <template v-for="(line, lineIndex) in lines" :key="line.key">
           <button v-if="!line.part" class="endpoint input" :class="{ muted: line.row.muted, blank: line.row.blank, routed: !!line.row.input?.route, 'drop-hover': targetKey === homeKey(line.row, false) || targetKey === joinKey(line.row, false) }"
             :style="position(inputX, rowY(lineIndex))" :aria-label="line.row.blank ? 'New chain input' : line.row.input.label"
@@ -58,7 +58,7 @@
             @pointerdown="wrapDown($event, line.row, line.offset, false)"><strong>IN</strong></button>
           <span v-if="!line.part && (line.row.keyOnly || line.row.muted)" class="chain-state" :style="position(inputX, rowY(lineIndex) + CELL / 2 + 18)">{{ line.row.keyOnly ? 'Key only' : 'Muted' }}</span>
 
-          <template v-for="cell in cellsOf(line)" :key="cell.column">
+          <template v-for="cell in grid.cellsOf(line)" :key="cell.column">
             <button v-if="cell.device" class="cell device-cell" :class="{ 'drop-hover': targetKey === cellKey(line.row, cell.column) }"
               :style="position(cellX(cell.local), rowY(lineIndex))" data-grid-target="cell" :data-chain="line.row.inputNodeId || ''" :data-column="cell.column" :data-line="lineIndex"
               :data-device="cell.device.instanceId" :data-stack="cell.device.sectionId || ''"
@@ -73,11 +73,11 @@
               :aria-label="`Add device, row ${lineIndex + 1}, column ${cell.local + 1}`" @click="choose(line.row, cell.column)">+</button>
           </template>
 
-          <button v-for="anchor in anchorsOn(line).filter(d => !d.optimistic)" :key="anchor.instanceId" class="routing-anchor"
+          <button v-for="anchor in grid.anchorsOn(line).filter(d => !d.optimistic)" :key="anchor.instanceId" class="routing-anchor"
             :style="position(cellX(anchor.column - line.offset), rowY(lineIndex))" :aria-label="anchor.name" @click="editor.open(anchor.instanceId)" />
 
           <!-- Gap targets exist only while a device is carried; they are never an extra button. -->
-          <div v-for="boundary in PER_LINE + 1" :key="`gap-${boundary}`" class="insert-target" :class="{ enabled: dragging && !source?.endpoint }"
+          <div v-for="boundary in grid.perLine + 1" :key="`gap-${boundary}`" class="insert-target" :class="{ enabled: dragging && !source?.endpoint }"
             :style="{ ...position(gapX(boundary - 1), rowY(lineIndex)), width: `${gapWidth}px` }"
             data-grid-target="gap" :data-chain="line.row.inputNodeId || ''" :data-column="line.offset + boundary - 1" :data-line="lineIndex" />
 
@@ -88,10 +88,10 @@
             <strong>OUT</strong><span v-if="outputLabel(line.row)">{{ outputLabel(line.row) }}</span>
             <small v-if="line.row.output?.level != null">{{ line.row.output.level }}</small>
           </button>
-          <button v-else class="endpoint output wrap" :class="{ muted: line.row.muted, 'drop-hover': targetKey === wrapKey(line.row, line.offset + PER_LINE, true) }"
+          <button v-else class="endpoint output wrap" :class="{ muted: line.row.muted, 'drop-hover': targetKey === wrapKey(line.row, line.offset + grid.perLine, true) }"
             :style="position(outputX, rowY(lineIndex))" aria-label="Chain continues on the line below"
-            :data-grid-target="wrapHome(line.row, line.offset + PER_LINE, true) ? 'home' : null" :data-chain="line.row.inputNodeId || ''" data-end="output" :data-wrap="line.offset + PER_LINE"
-            @pointerdown="wrapDown($event, line.row, line.offset + PER_LINE, true)"><strong>OUT</strong></button>
+            :data-grid-target="wrapHome(line.row, line.offset + grid.perLine, true) ? 'home' : null" :data-chain="line.row.inputNodeId || ''" data-end="output" :data-wrap="line.offset + grid.perLine"
+            @pointerdown="wrapDown($event, line.row, line.offset + grid.perLine, true)"><strong>OUT</strong></button>
         </template>
 
         <!-- Where a drop lands, drawn above it so the fingertip never covers it. -->
@@ -124,11 +124,12 @@
 import { computed, ref, reactive, shallowRef, nextTick, watch, watchEffect, onMounted, onBeforeUnmount } from 'vue';
 import { RigEditorEndpointStatus, useModuleConfig } from 'axionSDK';
 import GridBlock from './GridBlock.vue';
-import { PER_LINE, lineOf, rowKey, deviceAt, layoutLines, cellsOf, anchorsOn } from './lib/lines.mjs';
+import { PER_LINE, linesFor, rowKey, deviceAt } from './lib/lines.mjs';
 import { NEW_CHAIN, gridRows, combinable, pruneLeftovers, plannedMove, plannedRemove, plannedRemoveChain, plannedRoute, plannedUnroute, plannedJoin, plannedSeparate } from './lib/plan.mjs';
 import { routeLoops } from './lib/routing.mjs';
 
-const props = defineProps({ editor: { type: Object, required: true }, blockStyle: { type: String, default: 'images' } });
+// perLine: slots on a line before a chain wraps (the Slots Per Row setting).
+const props = defineProps({ editor: { type: Object, required: true }, blockStyle: { type: String, default: 'images' }, perLine: { type: Number, default: PER_LINE } });
 
 // Geometry. Every cell (device, Stack, empty) is one CELL square, so columns line up.
 const CELL = 100, ROW = 156, TOP = 116;
@@ -163,14 +164,15 @@ const visibleChains = computed(() => props.editor.chains.filter(c => (c.sectionI
 const inStack = () => !!sectionId.value;
 const rows = computed(() => gridRows(visibleChains.value, { inStack: inStack() }));
 const shownRows = computed(() => settling.value || rows.value);
-const lines = computed(() => layoutLines(shownRows.value));
+const grid = computed(() => linesFor(props.perLine));
+const lines = computed(() => grid.value.layoutLines(shownRows.value));
 const firstLineOf = chainId => lines.value.findIndex(l => (l.row.inputNodeId || '') === (chainId || ''));
 const lastLineOf = chainId => lines.value.findLastIndex(l => (l.row.inputNodeId || '') === (chainId || ''));
-// Twelve slots plus IN and OUT fill the width exactly: never wider, or a drag
+// A line's slots plus IN and OUT fill the width exactly: never wider, or a drag
 // near either edge would slide the grid sideways.
-const step = computed(() => Math.max(CELL + 12, width.value / 14));
+const step = computed(() => Math.max(CELL + 12, width.value / (grid.value.perLine + 2)));
 const gapWidth = computed(() => Math.max(28, step.value - CELL + 16));
-const stageWidth = computed(() => (PER_LINE + 2) * step.value);
+const stageWidth = computed(() => (grid.value.perLine + 2) * step.value);
 const inputX = computed(() => step.value / 2), outputX = computed(() => stageWidth.value - step.value / 2);
 const rowY = index => TOP + index * ROW;
 const stageHeight = computed(() => rowY(lines.value.length - 1) + CELL / 2 + 56);
@@ -215,6 +217,7 @@ const LANE_SHIFTS = [12, -12, 22, -22, 6, -6, 17, -17];
 // Every wire for a set of rows: wraps and routes. `carried` lifts away the
 // wire of the IN/OUT being dragged; `preview` marks the one being placed.
 function wiresFor(rowList, { carried = null, preview = null } = {}) {
+  const { perLine, lineOf, layoutLines, anchorsOn } = grid.value;
   const result = [], list = layoutLines(rowList), lanes = new Map();
   const same = (s, row, end) => s && (s.chainId || '') === (row.inputNodeId || '') && s.output === (end === 'output');
   // In a result, the blank row an IN or OUT is routed from is the chain it becomes.
@@ -229,7 +232,7 @@ function wiresFor(rowList, { carried = null, preview = null } = {}) {
   list.forEach((line, index) => {
     const row = line.row;
     // A wrap's connector lifts away while one of its pseudo ends is carried.
-    if (line.part < line.parts - 1 && !(carried?.wrap && (carried.chainId || '') === (row.inputNodeId || '') && carried.at === line.offset + PER_LINE)) {
+    if (line.part < line.parts - 1 && !(carried?.wrap && (carried.chainId || '') === (row.inputNodeId || '') && carried.at === line.offset + perLine)) {
       result.push({ id: `${line.key}:wrap`, wrap: true, path: joinPath(index, index + 1) });
     }
     for (const [end, endpoint] of [['input', row.input], ['output', row.output]]) {
@@ -453,7 +456,7 @@ async function pointerUp(event) {
   carried.value = null;
   setTimeout(() => { suppressClick = false; }, 0);
   if (!wasDragging || !target) return;
-  const editor = props.editor;
+  const editor = props.editor, perLine = grid.value.perLine;
   if (kind === 'trash') {
     if (from.endpoint) {
       if (from.removable) await commit(plannedRemoveChain(rows.value, from.chainId), () => editor.removeChain(from.chainId), 'Could not remove the chain');
@@ -462,12 +465,12 @@ async function pointerUp(event) {
       selectedId.value = null;
     }
   } else if (from.wrap) {
-    const planned = kind === 'home' && plannedSeparate(rows.value, from.chainId, from.at);
-    if (planned) await commit(planned, () => editor.separateChain({ chainId: from.chainId, column: from.at }), 'Could not separate the chain');
+    const planned = kind === 'home' && plannedSeparate(rows.value, from.chainId, from.at, perLine);
+    if (planned) await commit(planned, () => editor.separateChain({ chainId: from.chainId, column: from.at, perLine }), 'Could not separate the chain');
   } else if (from.endpoint && kind === 'join') {
     // OUT onto IN: this chain continues into that one. IN onto OUT: that one continues into this one.
     const [first, second] = from.output ? [from.chainId, target.chain || null] : [target.chain, from.chainId || null];
-    await commit(plannedJoin(rows.value, first, second), () => editor.joinChains({ chainId: first, targetChainId: second }), 'Could not combine the chains');
+    await commit(plannedJoin(rows.value, first, second, perLine), () => editor.joinChains({ chainId: first, targetChainId: second, perLine }), 'Could not combine the chains');
   } else if (from.endpoint && kind === 'home') {
     if (from.routed) await commit(plannedUnroute(rows.value, from.chainId, from.output), () => editor.unrouteEndpoint({ chainId: from.chainId, output: from.output }), 'Could not reconnect the chain');
   } else if (kind === 'cell' && routesTo(from, kind, target.chain, column)) {
@@ -502,6 +505,8 @@ watchEffect(() => {
   else if (!want && ownsTopBar) { ownsTopBar = false; if (props.editor.active) setConfig({ hideTopBarDefaults: false }); }
 });
 
+// A new Slots Per Row lays the grid out again; a drag under way is dropped.
+watch(() => grid.value.perLine, () => cancelPointer());
 watch(() => props.editor.rigId, () => { cancelPointer(); sectionId.value = null; selectedId.value = null; scrollPositions.clear(); });
 watch(viewport, el => { if (el && observer) { observer.observe(el); updateSize(); } });
 watch(() => props.editor.active, active => { if (!active) cancelPointer(); });

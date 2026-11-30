@@ -2,24 +2,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
   <div class="paged-grid" :class="{ 'with-song': withSong }">
-    <!-- The page bar: all ten pages, always, the ones with nothing on them ghosted (still a tap
-         away: that is how a page gets filled). It keeps its place and size whatever happens. -->
+    <!-- The page bar: every page up to the last one with something on it, then one empty page
+         (still a tap away: that is how the next page gets filled), and the page in effect; the
+         empty ones ghosted. That last empty page is a "+" after the row (add-last), outside the
+         centring, so the numbered pages are what sits centred. It re-centres when a page comes
+         or goes, its height fixed. -->
     <div class="page-bar">
       <UIPageNumbers
         :count="count"
         :current="current"
         :empty="empty"
         :disabled="!owner"
+        add-last
         :label="kind === 'scene' ? 'Scene pages' : 'Stomp pages'"
         @select="goTo"
       />
     </div>
 
     <!-- The pages side by side: the grid follows the finger and snaps to the next or previous page
-         as the parameter dock does (UISwipePages). It does not wrap; a tap stays a tap. -->
+         as the parameter dock does (UISwipePages). It stops at the last used page (or the page in
+         effect, if later), so the empty page after it is only a tap away. It does not wrap; a tap
+         stays a tap. -->
     <UISwipePages
       class="pages"
-      :count="count"
+      :count="navigable"
       :page="current"
       :disabled="!owner"
       :label="kind === 'scene' ? 'Scenes' : 'Stomps'"
@@ -35,9 +41,10 @@
 </template>
 
 <script setup>
-// Tenfold's paged grid, the same for its Stomp and Scene views: the page bar (UIPageNumbers, all ten
-// pages, the empty ones ghosted) and the unit's swipe between pages (UISwipePages). The unit keeps
-// the pages (ctx.pages); `kind` says which. The slot draws one page's ten tiles for `page`.
+// Tenfold's paged grid, the same for its Stomp and Scene views: the page bar (UIPageNumbers, the
+// pages the unit shows, ctx.pages.count, the empty ones ghosted) and the unit's swipe between the
+// pages it moves among (UISwipePages, ctx.pages.navigable). The unit keeps the pages (ctx.pages);
+// `kind` says which. The slot draws one page's ten tiles for `page`.
 import { computed } from 'vue';
 import { useExtension, UIPageNumbers, UISwipePages, emptyStompPages, emptyScenePages } from 'axionSDK';
 
@@ -52,6 +59,8 @@ const ctx = useExtension();
 
 const owner = computed(() => ctx.pages.isOwner);
 const count = computed(() => ctx.pages.count[props.kind]);
+// An Axion without ctx.pages.navigable shows all ten pages: swipe among them all there.
+const navigable = computed(() => ctx.pages.navigable?.[props.kind] ?? count.value);
 // The page shown, kept inside the pages there are.
 const current = computed(() => Math.max(0, Math.min(ctx.pages[props.kind], count.value - 1)));
 // The pages with nothing on them: no switch assignment in their ten, or no scene stored in their ten.

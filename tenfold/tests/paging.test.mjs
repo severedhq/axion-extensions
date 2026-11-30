@@ -45,7 +45,21 @@ test('a page outside the count is treated as the nearest real page; a bad direct
   assert.equal(steppedPage(0, 10, 2), null);
 });
 
-test('a command page param is 1-based, clamped to the pages there are', () => {
+test('a command page param names any of the ten pages by default', () => {
+  assert.equal(pageFromParam(7), 6);
+  assert.equal(pageFromParam(10), 9);
+  assert.equal(pageFromParam(12), 9);
+  assert.equal(pageFromParam(0), 0);
+});
+
+test('stepping among the pages up to the last used one: the empty page after it is not a step', () => {
+  // Pages 1-3 used: a step moves among 3, wrapping 3 to 1 and 1 to 3.
+  assert.equal(steppedPage(2, 3, 1, true), 0);
+  assert.equal(steppedPage(0, 3, -1, true), 2);
+  assert.equal(steppedPage(2, 3, 1, false), null);
+});
+
+test('a command page param is 1-based, clamped to the count given', () => {
   assert.equal(pageFromParam(1, 10), 0);
   assert.equal(pageFromParam(3, 10), 2);
   assert.equal(pageFromParam(10, 10), 9);
