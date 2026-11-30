@@ -2,25 +2,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
   <!-- On the Switches screen, above "Select a footswitch to configure" (the
-       footswitch-assignment.selection-header slot). The screen shows the stomp page in effect, so
-       a tap here changes which page is edited, and what the controls run. Drawn only while Tenfold
-       pages the unit. -->
+       footswitch-assignment.selection-header slot; the screen leaves 40 px between them). The
+       screen shows the stomp page in effect, so a tap here changes which page is edited, and what
+       the controls run. All ten pages, the ones with no assignment ghosted. Drawn only while
+       Tenfold pages the unit. -->
   <div v-if="owner" class="tenfold-page-bar">
     <span class="bar-label">Stomp Page</span>
-    <PageNumbers :count="count" :current="current" @select="goTo" />
+    <UIPageNumbers :count="count" :current="current" :empty="empty" label="Stomp pages" @select="goTo" />
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
-import { useExtension, stompOffset, PAGE_SIZE } from 'axionSDK';
-import PageNumbers from './PageNumbers.vue';
+import { useExtension, UIPageNumbers, emptyStompPages } from 'axionSDK';
 
 const ctx = useExtension();
 const owner = computed(() => ctx.pages.isOwner);
 const count = computed(() => ctx.pages.count.stomp);
 // The page the controls run, kept inside the pages there are (as the screen itself shows it).
-const current = computed(() => stompOffset() / PAGE_SIZE);
+const current = computed(() => Math.max(0, Math.min(ctx.pages.stomp, count.value - 1)));
+const empty = computed(() => emptyStompPages(ctx.state.rig));
 
 function goTo(page) {
   ctx.pages.set('stomp', page);
@@ -32,9 +33,11 @@ function goTo(page) {
   display: flex;
   align-items: center;
   gap: 24px;
+  padding-bottom: 4px;
 }
 
 .bar-label {
+  flex: none;
   font-size: 24px;
   font-weight: 600;
   color: #a1a1aa;

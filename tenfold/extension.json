@@ -2,27 +2,34 @@
   "format": 1,
   "id": "com.severedinc.tenfold",
   "name": "Tenfold",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "author": "Severed",
-  "description": "Up to 99 scenes and 100 stomps per rig, in pages of 10.",
+  "description": "100 scenes and 100 stomps per rig, in ten pages of 10, with their own Scene and Stomp modes.",
   "license": "MIT",
   "requires": { "axion": "2026.11.29", "sdk": 1 },
   "ui": {
     "main": "ui/main.js",
     "screens": [
+      { "id": "scenes", "title": "Scenes", "component": "ui/SceneView.vue" },
       { "id": "stomps", "title": "Stomps", "component": "ui/StompView.vue" }
     ],
     "commands": [
+      { "id": "scene-mode", "title": "Open Scene Mode", "opens": "scenes", "overrides": "ui.open_mode_scene" },
       { "id": "stomp-mode", "title": "Open Stomp Mode", "opens": "stomps", "overrides": "ui.open_mode_stomp" },
       {
         "id": "page-left", "title": "Page Left", "assignable": true,
-        "description": "Shows the previous stomp page.",
+        "description": "Shows the previous page: scene pages in Scene mode, stomp pages everywhere else.",
         "params": [ { "name": "wrap", "label": "Wrap Around", "type": "boolean", "default": true } ]
       },
       {
         "id": "page-right", "title": "Page Right", "assignable": true,
-        "description": "Shows the next stomp page.",
+        "description": "Shows the next page: scene pages in Scene mode, stomp pages everywhere else.",
         "params": [ { "name": "wrap", "label": "Wrap Around", "type": "boolean", "default": true } ]
+      },
+      {
+        "id": "load-scene-page", "title": "Scene Page", "assignable": true,
+        "description": "Opens Scene mode on a scene page.",
+        "params": [ { "name": "page", "label": "Page", "type": "number", "min": 1, "max": 10, "step": 1, "default": 1 } ]
       },
       {
         "id": "load-stomp-page", "title": "Stomp Page", "assignable": true,

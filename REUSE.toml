@@ -6,3 +6,10 @@ version = 1
 path = ["**/*.json", "**/*.md", "**/*.png", "**/*.jpg"]
 SPDX-FileCopyrightText = "2026 Severed Inc."
 SPDX-License-Identifier = "MIT"
+
+# Claude skills are published copies kept identical to their source, so their
+# example code (.vue, .py) is covered here instead of by a header in each file.
+[[annotations]]
+path = "claude-skills/**"
+SPDX-FileCopyrightText = "2026 Severed Inc."
+SPDX-License-Identifier = "MIT"
