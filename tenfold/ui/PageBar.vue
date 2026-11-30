@@ -5,7 +5,7 @@
        and what the footswitches run. Only shown while Tenfold is in charge of paging. -->
   <div v-if="owner" class="tenfold-page-bar">
     <span class="bar-label">Stomp Page</span>
-    <UIPageNumbers :count="count" :current="currentPage" :empty="empty" add-last label="Stomp pages" @select="goTo" />
+    <UIPageNumbers :count="count" :current="currentPage" :empty="empty" label="Stomp pages" @select="goTo" />
   </div>
 </template>
 
