@@ -13,3 +13,10 @@ SPDX-License-Identifier = "MIT"
 path = "claude-skills/**"
 SPDX-FileCopyrightText = "2026 Severed Inc."
 SPDX-License-Identifier = "MIT"
+
+# Test zips for the publish tool: a copy of the ones Severed Cloud checks its
+# own rules with.
+[[annotations]]
+path = "tools/publish/tests/extension-zips/**"
+SPDX-FileCopyrightText = "2026 Severed Inc."
+SPDX-License-Identifier = "MIT"

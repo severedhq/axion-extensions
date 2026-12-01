@@ -9,6 +9,10 @@ Browse these extensions and more at [Severed Cloud](https://cloud.severedcircuit
 | [grid-editor](grid-editor/) | Grid Rig Editor | A screen that takes over Rig mode: a touch grid over the built-in rig editing |
 | [tenfold](tenfold/) | Tenfold | Expands Axion to 100 scenes and 100 stomps per rig in ten pages of ten, paged by tapping, swiping, the Switches screen and knob holds |
 
+## Publishing
+
+[tools/publish](tools/publish/) is the command-line tool that checks, packs and publishes an extension to Severed Cloud. It works for your own extensions too.
+
 ## Claude skills
 
 Skills for [Claude Code](https://claude.com/claude-code) that build Axion content with you.

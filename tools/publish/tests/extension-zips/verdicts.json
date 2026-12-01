@@ -1,0 +1,146 @@
+{
+    "zips": {
+        "accepted-device-with-elf.zip": {
+            "verdict": "accepted",
+            "id": "com.example.verb-pack",
+            "version": "1.0.0",
+            "executables": [
+                "Devices/Verb/Verb.lv2/verb.so"
+            ]
+        },
+        "accepted-image-readme-license.zip": {
+            "verdict": "accepted",
+            "id": "com.example.fixture",
+            "version": "1.0.0",
+            "executables": []
+        },
+        "accepted-macos-compress.zip": {
+            "verdict": "accepted",
+            "id": "com.example.fixture",
+            "version": "1.0.0",
+            "executables": []
+        },
+        "accepted-minimal-ui.zip": {
+            "verdict": "accepted",
+            "id": "com.example.fixture",
+            "version": "1.0.0",
+            "executables": []
+        },
+        "infozip.zip": {
+            "verdict": "accepted",
+            "id": "com.example.tool-pack",
+            "version": "1.0.0",
+            "executables": []
+        },
+        "python-stream.zip": {
+            "verdict": "accepted",
+            "id": "com.example.tool-pack",
+            "version": "1.0.0",
+            "executables": []
+        },
+        "python-zip64.zip": {
+            "verdict": "accepted",
+            "id": "com.example.tool-pack",
+            "version": "1.0.0",
+            "executables": []
+        },
+        "python-zipfile.zip": {
+            "verdict": "accepted",
+            "id": "com.example.tool-pack",
+            "version": "1.0.0",
+            "executables": []
+        },
+        "refused-absolute-path.zip": {
+            "verdict": "refused",
+            "reason": "\"/ui/extra.js\" has an absolute path. Every name in an extension zip must be relative."
+        },
+        "refused-dot-dot-in-path.zip": {
+            "verdict": "refused",
+            "reason": "\"ui/../../outside.js\" has an empty, \".\" or \"..\" folder in its path, which extensions may not have."
+        },
+        "refused-duplicate-entry.zip": {
+            "verdict": "refused",
+            "reason": "That is not a zip file we can read. Zip the extension folder again and upload the new zip."
+        },
+        "refused-elf-not-x86-64.zip": {
+            "verdict": "refused",
+            "reason": "\"Devices/Verb/Verb.lv2/verb.so\" is a Linux program for a processor other than x86-64, which Axion cannot run."
+        },
+        "refused-elf-outside-plugin-bundle.zip": {
+            "verdict": "refused",
+            "reason": "\"Devices/Verb/libverb.so\" is a Linux program outside a device's plugin bundle. Programs may only sit inside a .lv2 or .vst3 folder under Devices."
+        },
+        "refused-extension-json-invalid.zip": {
+            "verdict": "refused",
+            "reason": "\"extension.json\" is not valid JSON."
+        },
+        "refused-extension-json-two-folders-down.zip": {
+            "verdict": "refused",
+            "reason": "extension.json is missing. It must be at the top of the zip, or inside the one folder the zip holds."
+        },
+        "refused-hidden-file.zip": {
+            "verdict": "refused",
+            "reason": "That zip holds a hidden file or folder (\".gitignore\" in \".gitignore\"). Remove hidden files such as .git and zip the folder again."
+        },
+        "refused-image-not-png.zip": {
+            "verdict": "refused",
+            "reason": "image.png is not a PNG image."
+        },
+        "refused-manifest-id-not-reverse-dns.zip": {
+            "verdict": "refused",
+            "reason": "extension.json needs an \"id\" in reverse-DNS form, lower case, such as \"com.example.my-extension\" (100 characters at most)."
+        },
+        "refused-manifest-missing-format.zip": {
+            "verdict": "refused",
+            "reason": "extension.json needs \"format\": 1."
+        },
+        "refused-manifest-missing-id.zip": {
+            "verdict": "refused",
+            "reason": "extension.json needs an \"id\" in reverse-DNS form, lower case, such as \"com.example.my-extension\" (100 characters at most)."
+        },
+        "refused-manifest-missing-license.zip": {
+            "verdict": "refused",
+            "reason": "extension.json needs a \"license\": an SPDX licence such as \"MIT\" or \"GPL-3.0-or-later\", or \"Proprietary\". Severed Cloud shows it on the extension's page."
+        },
+        "refused-manifest-reserved-id.zip": {
+            "verdict": "refused",
+            "reason": "extension.json uses the id \"axion.fixture\". Ids starting with \"axion.\" are reserved; use your own domain, such as \"com.example.my-extension\"."
+        },
+        "refused-manifest-version-not-three-numbers.zip": {
+            "verdict": "refused",
+            "reason": "extension.json needs a \"version\" of three numbers, such as \"1.2.0\"."
+        },
+        "refused-names-differ-only-in-case.zip": {
+            "verdict": "refused",
+            "reason": "That zip holds both \"README.md\" and \"readme.md\", which differ only in upper and lower case. Rename one of them."
+        },
+        "refused-nested-too-deep.zip": {
+            "verdict": "refused",
+            "reason": "\"ui/1/2/3/4/5/6/7/8/9/10/11/deep.js\" is nested more than 12 levels deep, the most an extension may use."
+        },
+        "refused-no-extension-json.zip": {
+            "verdict": "refused",
+            "reason": "extension.json is missing. It must be at the top of the zip, or inside the one folder the zip holds."
+        },
+        "refused-path-too-long.zip": {
+            "verdict": "refused",
+            "reason": "\"ui/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...\" has a path longer than 240 bytes, counted from the folder that holds extension.json. Use shorter folder or file names."
+        },
+        "refused-symlink.zip": {
+            "verdict": "refused",
+            "reason": "\"ui/linked.js\" is a symbolic link. Extensions cannot contain links; put the real file there instead."
+        },
+        "refused-top-level-screenshot.zip": {
+            "verdict": "refused",
+            "reason": "\"screenshot.jpg\" does not belong at the top of an extension. It may hold only extension.json, image.png, README and LICENSE files, and the folders Devices, Presets, Models, IRs, Reverbs, Cabinets, Images, Media, Setlists, Songs, ui (with that spelling)."
+        },
+        "refused-top-level-tests-folder.zip": {
+            "verdict": "refused",
+            "reason": "\"tests\" does not belong at the top of an extension. It may hold only extension.json, image.png, README and LICENSE files, and the folders Devices, Presets, Models, IRs, Reverbs, Cabinets, Images, Media, Setlists, Songs, ui (with that spelling)."
+        },
+        "refused-windows-program-outside-vst3.zip": {
+            "verdict": "refused",
+            "reason": "\"Devices/Amp/amp.dll\" is a Windows program outside a device's VST3. A Windows program may only be part of a .vst3 inside a device folder under Devices."
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "tags": ["midi"],
+  "description": "README-player.md",
+  "build": "make package",
+  "folder": "dist/com.severedinc.midi-toolbox"
+}
