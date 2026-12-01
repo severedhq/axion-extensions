@@ -2,7 +2,7 @@
   "format": 1,
   "id": "com.severedinc.grid-editor",
   "name": "Grid Rig Editor",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "author": "Severed",
   "description": "An expandable matrix editor for Axion rigs. Replaces Rig mode while enabled, using the same graph and editing behavior.",
   "license": "MIT",

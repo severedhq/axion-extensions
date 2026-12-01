@@ -57,9 +57,9 @@ const path = computed(() => {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 18px;
   color: #fff;
 }
 /* Over a picture the name sits on the block's bottom edge, on a dark strip. */
