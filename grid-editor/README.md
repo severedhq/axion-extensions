@@ -15,8 +15,8 @@ Tap Grid Rig Editor in Settings > Extensions to choose **Slots Per Row**: 8, 10 
 
 - **Add** a device by tapping an empty slot. The last row is always free for a new chain: putting
   something on it makes the chain.
-- **Scroll** with a swipe up or down that starts anywhere, even on a block. To pick a block up,
-  slide it sideways, or press and hold it and then drag it any way.
+- **Scroll** with a swipe up or down that starts on an empty slot or between the rows. A swipe
+  that starts on a block picks the block up.
 - **Move** a device by dragging it to an empty slot, **swap** it by dropping it on another device,
   or **insert** it by dropping it in the gap between two slots. A blue arrow above the drop point
   shows where it will go. Drag a device to the delete zone at the bottom to remove it.
@@ -64,10 +64,9 @@ As with any rig edit, save the rig to keep the changes.
 - **Logic apart from the component.** The rules (lines, what each edit leads to, and which
   routes would loop) are plain modules that take the rows as arguments, so they are tested
   without a browser or a unit.
-- **Touch gestures without a library.** Press and hold to pick something up, drag, and drop:
-  pointer events, a drop target found under the finger, and auto-scroll near the top and
-  bottom. The grid scrolls itself on a swipe that starts on a block (blocks are
-  `touch-action: none`), so the browser never takes over a touch that is about to be a drag.
+- **Touch gestures without a library.** Pick something up, drag, and drop: pointer events, a
+  drop target found under the finger, and auto-scroll near the top and bottom. Blocks are
+  `touch-action: none`, so the browser never takes over a touch that is about to be a drag.
 - **Settings drawn by the unit.** `extension.json` declares `slotsPerRow` under `settings`; the unit
   draws it on the extension's page in Settings > Extensions and stores it. `ui/GridEditor.vue` reads
   `ctx.settings.values.slotsPerRow`, which is reactive, so the grid follows a change at once (an

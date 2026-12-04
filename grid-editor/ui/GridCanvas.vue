@@ -379,7 +379,7 @@ async function commit(planned, work, failure) {
 function pointerDown(event, info) {
   if (props.editor.busy || settling.value || (event.button != null && event.button !== 0)) return;
   props.editor.beginGesture?.();
-  pending = { ...info, x: event.clientX, y: event.clientY, pointerId: event.pointerId, touch: event.pointerType === 'touch', scrollTop: viewport.value?.scrollTop ?? 0 };
+  pending = { ...info, x: event.clientX, y: event.clientY, pointerId: event.pointerId };
   pointer.x = event.clientX; pointer.y = event.clientY;
   holdTimer = setTimeout(beginDrag, 260);
 }
@@ -419,21 +419,9 @@ function hitTest() {
 function pointerMove(event) {
   if (!pending || event.pointerId !== pending.pointerId) return;
   pointer.x = event.clientX; pointer.y = event.clientY;
-  // A finger that sets off up or down before the hold scrolls the grid, by exactly as far as it
-  // moves; one that sets off sideways picks the block up at once, as a mouse does. The grid
-  // scrolls itself (blocks are touch-action: none), so the browser never takes a touch over and
-  // cancels a drag. A hold picks a block up for any direction.
-  if (pending.scrolling) { scrollWith(event); return; }
-  const dx = pointer.x - pending.x, dy = pointer.y - pending.y;
-  if (!dragging.value && Math.hypot(dx, dy) > 10) {
-    if (pending.touch && Math.abs(dy) > Math.abs(dx)) { clearTimeout(holdTimer); pending.scrolling = true; suppressClick = true; scrollWith(event); return; }
-    beginDrag();
-  }
+  // Any real movement picks the block up, whichever way the finger goes. No hold needed.
+  if (!dragging.value && Math.hypot(pointer.x - pending.x, pointer.y - pending.y) > 10) beginDrag();
   if (dragging.value) { event.preventDefault(); updateLocal(); hitTest(); }
-}
-function scrollWith(event) {
-  event.preventDefault();
-  if (viewport.value) viewport.value.scrollTop = pending.scrollTop - (pointer.y - pending.y);
 }
 function autoScroll() {
   if (!dragging.value) return;
@@ -594,10 +582,10 @@ onBeforeUnmount(() => {
 .wires .anchor { fill: #fff; stroke: #0a0a0a; stroke-width: 3; }
 
 .cell, .endpoint, .insert-target, .routing-anchor, .drop-indicator, .insert-line { position: absolute; transform: translate(-50%, -50%); }
-/* Touch on a block is the grid's own: a swipe scrolls it (scrollWith), a hold picks it up. */
+/* A touch on a block always drags it, so the browser must not scroll with it. */
 .cell { width: 100px; height: 100px; padding: 0; touch-action: none; }
 .device-cell { border: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
-/* An empty slot is never picked up: a swipe that starts on it scrolls natively. */
+/* An empty slot is never picked up, so a swipe that starts on it scrolls the grid. */
 .grid-editor .empty-cell {
   touch-action: pan-y;
   border: 2px dashed #3a3a3a;
